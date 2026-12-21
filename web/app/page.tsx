@@ -3,9 +3,11 @@ import { DataQualityPanel } from '@/components/DataQualityPanel';
 import { FilterBar } from '@/components/FilterBar';
 import { KpiTiles } from '@/components/KpiTiles';
 import { ServiceTable } from '@/components/ServiceTable';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { api } from '@/lib/api';
 import { isFiltered, parseFilters } from '@/lib/filters';
 import { shortDate } from '@/lib/format';
+import { cookies } from 'next/headers';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +18,7 @@ export default async function Page({ searchParams }: Props) {
   const [services, full, quality] = await Promise.all([api.services(), api.fullSummary(), api.dataQuality()]);
   const filters = parseFilters(params, services);
   const summary = isFiltered(filters) ? await api.summary(filters) : full;
+  const theme = (await cookies()).get('theme')?.value === 'dark' ? 'dark' : 'light';
 
   return (
     <main>
@@ -27,6 +30,7 @@ export default async function Page({ searchParams }: Props) {
             {isFiltered(filters) && ` · showing ${summary.range.days} days${filters.service ? ` of ${filters.service}` : ''}${filters.q ? ` matching “${filters.q}”` : ''}`}
           </p>
         </div>
+        <ThemeToggle initial={theme} />
       </header>
       <FilterBar filters={filters} services={services} minDate={full.range.from} maxDate={full.range.to} />
       <KpiTiles summary={summary} quality={quality} />

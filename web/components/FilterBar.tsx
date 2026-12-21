@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Filters } from '@/lib/types';
+import { DateRangeInputs } from './DateRangeInputs';
 
 interface Props {
   filters: Filters;
@@ -23,14 +24,8 @@ export function FilterBar({ filters, services, minDate, maxDate }: Props) {
           ))}
         </select>
       </label>
-      <label>
-        From
-        <input type="date" name="from" defaultValue={filters.from ?? ''} min={minDate ?? undefined} max={maxDate ?? undefined} />
-      </label>
-      <label>
-        To
-        <input type="date" name="to" defaultValue={filters.to ?? ''} min={minDate ?? undefined} max={maxDate ?? undefined} />
-      </label>
+      {/* key resets the inputs when the URL (applied filters) changes */}
+      <DateRangeInputs key={`${filters.from}|${filters.to}`} defaultFrom={filters.from} defaultTo={filters.to} min={minDate} max={maxDate} />
       <label className="grow">
         Search
         <input type="search" name="q" placeholder="Service or region, e.g. gateway, eu-west" defaultValue={filters.q ?? ''} maxLength={100} />
