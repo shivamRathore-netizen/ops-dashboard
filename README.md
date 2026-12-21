@@ -8,22 +8,22 @@ A dashboard an operations lead can read in a couple of minutes: what's getting w
 
 ## Run it
 
-```bash
-docker compose up --build          # MongoDB + API + web  →  http://localhost:3000
-```
-
-No Docker? This uses an in-memory store with the same API:
+Needs Node 20+.
 
 ```bash
 npm run quickstart                 # npm install && npm run dev  →  http://localhost:3000 (API on :4000)
 ```
 
-To point the local run at your own Mongo: `MONGODB_URI=mongodb://localhost:27017/ops_dashboard npm run dev`.
+With no `MONGODB_URI` set, the API uses an in-memory store with the same interface, so it runs with nothing else installed. To use MongoDB:
+
+```bash
+MONGODB_URI=mongodb://localhost:27017/ops_dashboard npm run dev
+```
 
 Tests:
 
 ```bash
-npm test                           # api: unit + e2e (45 tests in all, incl. web)
+npm test                           # 45 tests: API unit + e2e, and web helpers
 npm run test:mongo                 # Mongo repository against a real mongod (downloads MongoDB once)
 ```
 
@@ -83,7 +83,7 @@ web/components/*                tiles, attention panel, table, sparkline
 web/lib/{filters,format}.ts     (+ filters.test.ts)
 ```
 
-The cleaning and the maths are pure functions with no Nest or Mongo in them, which is why they're cheap to test. Mongo sits behind a repository interface, so the e2e tests and the no-Docker run use the in-memory store without changing any other code.
+The cleaning and the maths are pure functions with no Nest or Mongo in them, which is why they're cheap to test. Mongo sits behind a repository interface, so the e2e tests and the default run use the in-memory store without changing any other code.
 
 ### API
 
@@ -100,7 +100,7 @@ The cleaning and the maths are pure functions with no Nest or Mongo in them, whi
 - Recomputed the headline numbers with a separate Python script against the raw file: error rates, search's ratios, total spend ($16,713.25) and reports' $/1k all match the API.
 - Took screenshots of the page, full range and a 3-day range. That's how I caught per-row sparkline scaling making steady services look jagged; the table now uses one shared scale from 0.
 
-**Not verified in my environment:** `docker compose up` and `npm run test:mongo`. Neither Docker nor a MongoDB download was available where I built this. The Mongo repository is small and written against the same interface the tests cover, but run those two first.
+**Not verified in my environment:** the MongoDB path (`npm run test:mongo`, or `npm run dev` with `MONGODB_URI` set). No MongoDB was available where I built this. The Mongo repository is small and written against the same interface the tests cover, but run that first.
 
 ## What I'd change with more time
 
