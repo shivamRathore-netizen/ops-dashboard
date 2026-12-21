@@ -1,0 +1,19 @@
+{
+  "name": "ops-dashboard",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "quickstart": "npm install && npm run dev",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run start:dev -w api\" \"npm run dev -w web\"",
+    "start": "npm run build && concurrently -k -n api,web -c blue,green \"npm run start:prod -w api\" \"npm run start -w web\"",
+    "build": "npm run build -w api && npm run build -w web",
+    "test": "npm test -w api && npm test -w web",
+    "test:mongo": "npm run test:mongo -w api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

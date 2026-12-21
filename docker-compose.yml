@@ -1,0 +1,35 @@
+services:
+  mongo:
+    image: mongo:7
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+    volumes: [mongo-data:/data/db]
+
+  api:
+    build: .
+    command: npm run start:prod -w api
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/ops_dashboard
+      DATA_FILE: /app/data/service-usage.json
+      PORT: "4000"
+    ports: ["4000:4000"]
+    depends_on:
+      mongo: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/api/health"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: .
+    command: npm run start -w web
+    environment:
+      API_URL: http://api:4000/api
+    ports: ["3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  mongo-data:
