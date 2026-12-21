@@ -48,11 +48,11 @@ export function AttentionPanel({ summary }: { summary: Summary }) {
               <div className="attention-charts">
                 <div>
                   <h4>Daily error rate</h4>
-                  <Sparkline points={s.daily} value={(p) => p.errorRate} format={(n) => pct(n)} highlight={window} tone={tone} width={340} height={70} label={`${s.service} daily error rate`} showRange />
+                  <Sparkline points={s.daily} value={(p) => p.errorRate} format={(n) => pct(n)} highlight={window} tone={tone} width={560} height={70} label={`${s.service} daily error rate`} showRange />
                 </div>
                 <div>
                   <h4>Daily p95 latency</h4>
-                  <Sparkline points={s.daily} value={(p) => p.p95Ms} format={ms} highlight={window} tone={tone} width={340} height={70} label={`${s.service} daily p95 latency`} showRange />
+                  <Sparkline points={s.daily} value={(p) => p.p95Ms} format={ms} highlight={window} tone={tone} width={560} height={70} label={`${s.service} daily p95 latency`} showRange />
                 </div>
               </div>
             </article>

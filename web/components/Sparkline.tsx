@@ -39,7 +39,7 @@ export function Sparkline({ points, value, format, highlight, tone = 'neutral', 
 
   return (
     <figure className="spark">
-      <svg width={width} height={height} role="img" aria-label={`${label}: from ${format(known[0])} to ${format(known[known.length - 1])}, range ${format(min)}–${format(max)}`}>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label}: from ${format(known[0])} to ${format(known[known.length - 1])}, range ${format(min)}–${format(max)}`}>
         {hiStart >= 0 && hiEnd >= hiStart && (
           <rect className="spark-window" x={x(hiStart) - step / 2} y={0} width={(hiEnd - hiStart + 1) * step} height={height} />
         )}
