@@ -89,14 +89,13 @@ describe('cleanUsageData', () => {
 });
 
 describe('cleanUsageData on the provided dataset', () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const raw = require('../../../data/service-usage.json');
   const { rows, issues } = cleanUsageData(raw);
 
   it('finds the known rough edges', () => {
     const count = (k: string) => issues.filter((i) => i.kind === k).length;
     expect(raw).toHaveLength(241);
-    expect(rows).toHaveLength(239); // -1 duplicate, -1 quarantined
+    expect(rows).toHaveLength(239);
     expect(count('missing_value')).toBe(2);
     expect(count('invalid_value')).toBe(1);
     expect(count('duplicate_removed')).toBe(1);

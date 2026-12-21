@@ -4,7 +4,6 @@ import type { Summary } from '@/lib/types';
 import { Sparkline } from './Sparkline';
 import { StatusBadge } from './StatusBadge';
 
-/** What the page points out on its own: services worse this week than last. */
 export function AttentionPanel({ summary }: { summary: Summary }) {
   const { comparison } = summary;
   if (!comparison) {

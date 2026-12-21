@@ -24,7 +24,6 @@ export class UsageService implements OnModuleInit {
     await this.load(raw);
   }
 
-  /** Public so tests can load fixtures without touching the file system. */
   async load(raw: unknown) {
     const { rows, issues } = cleanUsageData(raw);
     await this.repo.replaceAll(rows);

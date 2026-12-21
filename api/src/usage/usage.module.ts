@@ -9,7 +9,6 @@ import { UsageService } from './usage.service';
 
 @Module({})
 export class UsageModule {
-  /** Mongo when a URI is configured, in-memory otherwise. */
   static register(opts: { mongo: boolean }): DynamicModule {
     return {
       module: UsageModule,

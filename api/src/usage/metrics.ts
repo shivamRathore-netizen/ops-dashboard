@@ -1,11 +1,10 @@
 import { dateRange } from './data-cleaning';
 import { Alert, DailyPoint, ServiceSummary, Severity, Summary, UsageRow } from './usage.types';
 
-/** Thresholds are in one place so they're easy to argue about. */
 export const THRESHOLDS = {
   maxWindowDays: 7,
   minWindowDays: 2,
-  errorRate: { warning: 1.5, critical: 2, minAbsoluteIncrease: 0.002 }, // +0.2 percentage points
+  errorRate: { warning: 1.5, critical: 2, minAbsoluteIncrease: 0.002 },
   p95: { warning: 1.25, critical: 1.5, minAbsoluteIncreaseMs: 25 },
 } as const;
 
@@ -26,10 +25,6 @@ const errorRate = (rows: UsageRow[]): number | null => {
 
 const medianP95 = (rows: UsageRow[]) => median(rows.map((r) => r.p95Ms).filter((v): v is number => v !== null));
 
-/**
- * Splits the range into "last N days" vs "the N days before".
- * Using whole weeks means weekend dips appear in both windows and cancel out.
- */
 export function comparisonWindows(from: string, to: string) {
   const days = dateRange(from, to);
   const w = Math.min(THRESHOLDS.maxWindowDays, Math.floor(days.length / 2));
@@ -77,7 +72,6 @@ export function detectAlerts(service: string, recent: UsageRow[], baseline: Usag
 
 const inWindow = (r: UsageRow, from: string, to: string) => r.date >= from && r.date <= to;
 
-/** Builds everything the dashboard shows from already-filtered rows. */
 export function summarize(rows: UsageRow[], range: { from?: string; to?: string } = {}): Summary {
   const sorted = [...rows].sort((a, b) => a.date.localeCompare(b.date));
   const from = range.from ?? sorted[0]?.date ?? null;

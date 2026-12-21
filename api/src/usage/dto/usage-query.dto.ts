@@ -3,7 +3,6 @@ import { IsArray, IsOptional, IsString, Matches, MaxLength } from 'class-validat
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Accepts ?service=a,b and ?service=a&service=b. */
 const toList = ({ value }: { value: unknown }) => {
   const parts = (Array.isArray(value) ? value : [value])
     .flatMap((v) => String(v).split(','))

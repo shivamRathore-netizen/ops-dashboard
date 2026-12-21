@@ -6,7 +6,6 @@ import { StatusBadge } from './StatusBadge';
 
 export function ServiceTable({ summary }: { summary: Summary }) {
   const window = summary.comparison ? { from: summary.comparison.recentFrom, to: summary.comparison.recentTo } : null;
-  // One shared scale from 0, so a flat service looks flat next to a failing one.
   const maxRate = Math.max(...summary.services.flatMap((s) => s.daily.map((d) => d.errorRate)), 0.0001);
   const priciest = Math.max(...summary.services.map((s) => s.costPer1kRequests ?? 0));
 

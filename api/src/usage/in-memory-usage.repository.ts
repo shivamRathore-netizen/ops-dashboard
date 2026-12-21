@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 import { UsageRepository } from './usage.repository';
 import { UsageFilter, UsageRow } from './usage.types';
 
-/** Used when MONGODB_URI is not set (local quick start, unit/e2e tests). */
 @Injectable()
 export class InMemoryUsageRepository implements UsageRepository {
   private rows: UsageRow[] = [];

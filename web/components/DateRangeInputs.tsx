@@ -9,11 +9,6 @@ interface Props {
   max?: string | null;
 }
 
-/**
- * Keeps the range valid while the user edits it:
- * - "To" can't be set before "From" (min attribute + browser validation on submit).
- * - Moving "From" past "To" pulls "To" forward to match.
- */
 export function DateRangeInputs({ defaultFrom = '', defaultTo = '', min, max }: Props) {
   const [from, setFrom] = useState(defaultFrom);
   const [to, setTo] = useState(defaultTo);

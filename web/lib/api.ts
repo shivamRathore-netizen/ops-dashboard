@@ -13,7 +13,6 @@ async function get<T>(path: string): Promise<T> {
 export const api = {
   services: () => get<string[]>('/services'),
   summary: (f: Filters) => get<Summary>(`/summary${toQueryString(f)}`),
-  /** Unfiltered — used for the data's full date span. */
   fullSummary: () => get<Summary>('/summary'),
   dataQuality: () => get<DataQuality>('/data-quality'),
 };

@@ -4,7 +4,6 @@ import { useState } from 'react';
 
 export type Theme = 'light' | 'dark';
 
-/** Saves the choice in a cookie so the server renders the right theme with no flash. */
 export function ThemeToggle({ initial }: { initial: Theme }) {
   const [theme, setTheme] = useState<Theme>(initial);
 

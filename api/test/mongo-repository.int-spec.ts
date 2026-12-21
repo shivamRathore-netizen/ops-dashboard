@@ -1,7 +1,3 @@
-/**
- * Runs the Mongo repository against a real mongod via mongodb-memory-server.
- * Needs network access to download MongoDB once: `npm run test:mongo -w api`.
- */
 import { Test } from '@nestjs/testing';
 import { MongooseModule, getModelToken } from '@nestjs/mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
@@ -44,7 +40,7 @@ describe('MongoUsageRepository', () => {
   it('filters by service, dates and search', async () => {
     expect(await repo.find({ services: ['auth-api'], from: '2026-10-02' })).toEqual([rows[1]]);
     expect(await repo.find({ search: 'EU-' })).toEqual([rows[2]]);
-    expect(await repo.find({ search: '.*' })).toEqual([]); // regex is escaped
+    expect(await repo.find({ search: '.*' })).toEqual([]);
   });
 
   it('is idempotent on reload and enforces one row per service per day', async () => {

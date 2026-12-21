@@ -1,7 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
-// `errors` clashes with Document#errors; safe here because every read uses .lean().
 @Schema({ collection: 'usage', versionKey: false, suppressReservedKeysWarning: true })
 export class UsageRecord {
   @Prop({ required: true }) date!: string;

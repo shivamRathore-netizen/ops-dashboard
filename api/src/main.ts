@@ -3,7 +3,6 @@ import { INestApplication, Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule, AppOptions } from './app.module';
 
-/** Shared by main.ts and the e2e tests so both run the same pipeline. */
 export function configureApp(app: INestApplication) {
   app.setGlobalPrefix('api');
   app.enableCors({ origin: process.env.WEB_ORIGIN ?? 'http://localhost:3000' });

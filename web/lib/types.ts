@@ -1,4 +1,3 @@
-// Mirrors api/src/usage/usage.types.ts (response shapes only).
 export type Severity = 'critical' | 'warning';
 
 export interface Alert {

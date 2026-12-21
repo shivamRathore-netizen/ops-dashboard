@@ -36,7 +36,6 @@ describe('detectAlerts', () => {
   });
 
   it('ignores big ratios on tiny absolute changes', () => {
-    // 0.01% -> 0.05% is 5x but only +0.04 points.
     expect(detectAlerts('s', [mk('s', 2, 10000, 5)], [mk('s', 1, 10000, 1)])).toEqual([]);
   });
 

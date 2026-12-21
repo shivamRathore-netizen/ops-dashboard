@@ -41,21 +41,6 @@ interface Candidate {
   nameWasCanonical: boolean;
 }
 
-/**
- * Turns the raw file into rows the dashboard can trust, and records every
- * decision as a DataIssue so the page can show what was changed.
- *
- * Rules (deliberately conservative: flag rather than invent):
- *  - Row missing date/service/requests/errors, or errors > requests -> dropped.
- *  - Service names are trimmed + lower-cased ("Payments-API" -> "payments-api").
- *  - p95_ms null/invalid -> kept as null (row still counts for traffic and cost).
- *  - cost_usd negative/invalid -> kept as null and left out of spend.
- *  - Exact duplicates (same date+service, same values) -> one copy kept.
- *  - Same date+service with different values -> the row whose name was already
- *    canonical wins; otherwise the first one wins. The loser is quarantined.
- *  - Rows are sorted by date, then service.
- *  - Any service/day combination with no row is reported as a gap.
- */
 export function cleanUsageData(raw: unknown): CleanResult {
   if (!Array.isArray(raw)) throw new Error('Usage data must be a JSON array');
 
@@ -104,7 +89,6 @@ export function cleanUsageData(raw: unknown): CleanResult {
     });
   });
 
-  // Resolve duplicates and conflicts per (date, service).
   const byKey = new Map<string, Candidate>();
   const quarantined: Candidate[] = [];
   for (const c of candidates) {
@@ -127,7 +111,6 @@ export function cleanUsageData(raw: unknown): CleanResult {
   const rows = [...byKey.values()].map((c) => c.row);
   rows.sort((a, b) => (a.date === b.date ? a.service.localeCompare(b.service) : a.date.localeCompare(b.date)));
 
-  // Explain quarantined rows, with a hint about which service they resemble.
   const medianRequests = new Map<string, number>();
   for (const s of new Set(rows.map((r) => r.service))) {
     medianRequests.set(s, median(rows.filter((r) => r.service === s).map((r) => r.requests)));
@@ -149,7 +132,6 @@ export function cleanUsageData(raw: unknown): CleanResult {
     });
   }
 
-  // Gaps: every service should have one row per day in the file's date span.
   if (rows.length) {
     const days = dateRange(rows[0].date, rows[rows.length - 1].date);
     const present = new Set(rows.map((r) => `${r.date}|${r.service}`));

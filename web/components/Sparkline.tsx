@@ -4,22 +4,15 @@ interface Props {
   points: DailyPoint[];
   value: (p: DailyPoint) => number | null;
   format: (n: number) => string;
-  /** Dates to shade, e.g. the "last 7 days" window. */
   highlight?: { from: string; to: string } | null;
   tone?: 'neutral' | 'critical' | 'warning';
   width?: number;
   height?: number;
   label: string;
   showRange?: boolean;
-  /** Fixed y-domain, so several sparklines can share one scale. */
   domain?: [number, number];
 }
 
-/**
- * Small single-series line. Pass `domain` to share one y-scale across rows;
- * otherwise each line is scaled to its own min/max.
- * Gaps (null values) break the line rather than being interpolated.
- */
 export function Sparkline({ points, value, format, highlight, tone = 'neutral', width = 160, height = 36, label, showRange = false, domain }: Props) {
   const pad = 3;
   const vals = points.map(value);
@@ -33,7 +26,6 @@ export function Sparkline({ points, value, format, highlight, tone = 'neutral', 
   const x = (i: number) => pad + i * step;
   const y = (v: number) => height - pad - ((v - min) / span) * (height - pad * 2);
 
-  // Build path segments, breaking at nulls.
   let d = '';
   let pen = false;
   vals.forEach((v, i) => {

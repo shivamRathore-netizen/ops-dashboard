@@ -9,7 +9,6 @@ import { UsageFilter, UsageRow } from './usage.types';
 export class MongoUsageRepository implements UsageRepository {
   constructor(@InjectModel(UsageRecord.name) private readonly model: Model<UsageDocument>) {}
 
-  /** The JSON file is the source of truth, so each boot reloads it. */
   async replaceAll(rows: UsageRow[]): Promise<void> {
     await this.model.deleteMany({});
     if (rows.length) await this.model.insertMany(rows, { ordered: true });

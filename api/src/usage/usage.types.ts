@@ -1,4 +1,3 @@
-/** A row exactly as it appears in the source file. Nothing is trusted. */
 export interface RawUsageRow {
   date?: unknown;
   service?: unknown;
@@ -9,10 +8,9 @@ export interface RawUsageRow {
   cost_usd?: unknown;
 }
 
-/** A row after cleaning. Unknown values are `null`, never guessed. */
 export interface UsageRow {
-  date: string; // YYYY-MM-DD
-  service: string; // canonical, lower-case
+  date: string;
+  service: string;
   region: string;
   requests: number;
   errors: number;
@@ -32,7 +30,6 @@ export type IssueKind =
 
 export interface DataIssue {
   kind: IssueKind;
-  /** 1-based position in the source file, when the issue is about one row. */
   sourceIndex?: number;
   date?: string;
   service?: string;
@@ -78,10 +75,8 @@ export interface ServiceSummary {
   requests: number;
   errors: number;
   errorRate: number;
-  /** Median of the daily p95 values (a p95 can't be averaged exactly). */
   medianP95Ms: number | null;
   costUsd: number;
-  /** Days whose cost was unusable and is left out of `costUsd`. */
   costDaysExcluded: number;
   costPer1kRequests: number | null;
   status: 'ok' | Severity;

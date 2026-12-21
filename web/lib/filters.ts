@@ -5,10 +5,6 @@ type Params = Record<string, string | string[] | undefined>;
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
 
-/**
- * Reads the page's URL params into filters the API will accept.
- * Anything malformed is dropped rather than sent, so a bad link still renders.
- */
 export function parseFilters(params: Params, knownServices: string[] = []): Filters {
   const service = first(params.service)?.toLowerCase();
   let from = first(params.from);

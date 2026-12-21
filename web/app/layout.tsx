@@ -8,7 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Light by default; dark only if the user picked it.
   const theme = (await cookies()).get('theme')?.value === 'dark' ? 'dark' : 'light';
   return (
     <html lang="en" data-theme={theme}>

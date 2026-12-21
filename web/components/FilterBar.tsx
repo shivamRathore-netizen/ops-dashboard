@@ -9,7 +9,6 @@ interface Props {
   maxDate: string | null;
 }
 
-/** A plain GET form: filters live in the URL, so any view can be bookmarked or shared. */
 export function FilterBar({ filters, services, minDate, maxDate }: Props) {
   return (
     <form className="filters" method="get" action="/" role="search" aria-label="Filter the dashboard">
@@ -24,7 +23,6 @@ export function FilterBar({ filters, services, minDate, maxDate }: Props) {
           ))}
         </select>
       </label>
-      {/* key resets the inputs when the URL (applied filters) changes */}
       <DateRangeInputs key={`${filters.from}|${filters.to}`} defaultFrom={filters.from} defaultTo={filters.to} min={minDate} max={maxDate} />
       <label className="grow">
         Search
